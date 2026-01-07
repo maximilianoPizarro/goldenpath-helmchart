@@ -1,0 +1,36 @@
+# Values for {{ values.applicationName }}
+# Base chart: {{ values.helmChartName }} from OpenShift catalog
+
+{{ values.helmChartName }}:
+  enabled: true
+  # Chart-specific configuration from catalog
+  # These values can be customized as needed
+  namespace: {{ values.namespace }}
+  
+  # Persistence
+  persistence:
+    enabled: true
+    size: {{ values.storageSize }}
+    storageClass: ""
+  
+  # Resources
+  resources:
+    requests:
+      memory: "512Mi"
+      cpu: "250m"
+    limits:
+      memory: "1Gi"
+      cpu: "500m"
+
+# OpenShift Route Configuration
+route:
+  enabled: {{ values.enableRoute }}
+  host: {{ values.routeHost or (values.applicationName + ".apps.example.com") }}
+  tls:
+    termination: "edge"
+    insecureEdgeTerminationPolicy: "Redirect"
+
+# Namespace
+namespace:
+  name: {{ values.namespace }}
+  create: true

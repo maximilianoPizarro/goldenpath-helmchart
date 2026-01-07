@@ -1,0 +1,58 @@
+# Example Developer Hub configuration to use this Skaffolder
+# Copy relevant sections to your app-config.yaml
+
+app:
+  title: Red Hat Developer Hub
+  baseUrl: https://developer-hub.example.com
+
+backend:
+  baseUrl: https://developer-hub.example.com
+  listen:
+    port: 7007
+    host: 0.0.0.0
+
+# Catalog Configuration
+catalog:
+  locations:
+    # Import this Skaffolder
+    - type: url
+      target: https://github.com/your-org/goldenpath-helmchart/skaffolder.yaml
+      rules:
+        - allow: [Template]
+
+# Git Integrations
+integrations:
+  github:
+    - host: github.com
+      token: ${GITHUB_TOKEN}
+      # Optional: configure default organization
+      # organization: your-org
+  gitlab:
+    - host: gitlab.com
+      token: ${GITLAB_TOKEN}
+
+# ArgoCD Configuration (optional, if using argocd:register-location step)
+# argocd:
+#   appLocatorMethods:
+#     - type: 'config'
+#       instances:
+#         - name: main
+#           url: https://openshift-gitops-server-openshift-gitops.apps.example.com
+#           token: ${ARGOCD_TOKEN}
+
+# Scaffolder Configuration
+scaffolder:
+  defaultAuthor:
+    name: Developer Hub
+    email: developer-hub@example.com
+  defaultCommitMessage: "Initial commit from Developer Hub"
+
+# Permission Configuration (adjust as needed)
+permission:
+  enabled: true
+  policy:
+    # Allow everyone to create components
+    - resource: scaffolder-template
+      action: read
+    - resource: scaffolder-action
+      action: execute

@@ -1,0 +1,9 @@
+# GitOps repository
+*.log
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.bak
+*.tmp
+

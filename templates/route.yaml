@@ -1,0 +1,28 @@
+{{- if and .Values.application.name .Values.route.enabled }}
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  name: {{ .Values.application.name }}-route
+  namespace: {{ .Values.namespace.name }}
+  labels:
+    app: {{ .Values.application.name }}
+spec:
+  to:
+    kind: Service
+    name: {{ .Values.application.name }}-service
+    weight: 100
+  port:
+    targetPort: http
+  {{- if .Values.route.tls }}
+  tls:
+    termination: {{ .Values.route.tls.termination | default "edge" }}
+    {{- if .Values.route.tls.insecureEdgeTerminationPolicy }}
+    insecureEdgeTerminationPolicy: {{ .Values.route.tls.insecureEdgeTerminationPolicy }}
+    {{- end }}
+  {{- end }}
+  {{- if .Values.route.host }}
+  host: {{ .Values.route.host }}
+  {{- end }}
+  wildcardPolicy: None
+{{- end }}
+

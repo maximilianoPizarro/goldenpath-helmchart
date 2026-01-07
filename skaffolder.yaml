@@ -1,0 +1,218 @@
+apiVersion: scaffolder.backstage.io/v1beta3
+kind: Template
+metadata:
+  name: openshift-helm-catalog
+  title: OpenShift Helm Chart from Catalog
+  description: Despliega un Helm chart desde el catálogo de OpenShift y genera repositorios Skaffolder y GitOps
+  tags:
+    - openshift
+    - helm
+    - gitops
+    - catalog
+
+spec:
+  owner: platform-team
+  type: service
+
+  parameters:
+    - title: Información de la Aplicación
+      required:
+        - applicationName
+        - helmChartName
+      properties:
+        applicationName:
+          title: Nombre de la Aplicación
+          type: string
+          description: Nombre único para tu aplicación
+          ui:autofocus: true
+          ui:help: "Este nombre se usará para los repositorios y recursos de Kubernetes"
+        
+        helmChartName:
+          title: Helm Chart del Catálogo
+          type: string
+          description: Selecciona el Helm chart del catálogo de OpenShift
+          enum:
+            - n8n
+            - postgresql
+            - redis
+            - mongodb
+            - mysql
+            - mariadb
+            - elasticsearch
+            - grafana
+            - prometheus
+            - jenkins
+            - gitlab
+            - sonarqube
+            - nexus
+            - vault
+            - consul
+          enumNames:
+            - n8n - Workflow Automation
+            - PostgreSQL - Database
+            - Redis - Cache
+            - MongoDB - NoSQL Database
+            - MySQL - Database
+            - MariaDB - Database
+            - Elasticsearch - Search Engine
+            - Grafana - Monitoring
+            - Prometheus - Monitoring
+            - Jenkins - CI/CD
+            - GitLab - Git Repository
+            - SonarQube - Code Quality
+            - Nexus - Artifact Repository
+            - Vault - Secrets Management
+            - Consul - Service Discovery
+          default: n8n
+          ui:help: "Selecciona el chart que deseas desplegar desde el catálogo de OpenShift"
+        
+        chartVersion:
+          title: Versión del Chart (Opcional)
+          type: string
+          description: Versión específica del chart (dejar vacío para usar la última)
+          default: ""
+          ui:help: "Ejemplo: 1.0.0 o dejar vacío para latest"
+        
+        namespace:
+          title: Namespace de OpenShift
+          type: string
+          description: Namespace donde se desplegará la aplicación
+          default: "default"
+          ui:help: "El namespace se creará automáticamente si no existe"
+
+    - title: Configuración de Repositorios
+      required:
+        - gitRepoUrl
+      properties:
+        gitRepoUrl:
+          title: URL Base del Repositorio Git
+          type: string
+          description: "URL base donde se crearán los repositorios (ej: https://github.com/org o https://gitlab.com/org)"
+          default: "https://github.com"
+          ui:help: "Se crearán dos repos: {applicationName}-helm y {applicationName}-gitops"
+        
+        gitProvider:
+          title: Proveedor Git
+          type: string
+          enum:
+            - github
+            - gitlab
+            - bitbucket
+            - azure-devops
+          enumNames:
+            - GitHub
+            - GitLab
+            - Bitbucket
+            - Azure DevOps
+          default: github
+
+    - title: Configuración de GitOps
+      properties:
+        gitopsNamespace:
+          title: Namespace de ArgoCD
+          type: string
+          description: Namespace donde está desplegado ArgoCD
+          default: "openshift-gitops"
+          ui:help: "Namespace donde se creará la Application de ArgoCD"
+        
+        syncPolicy:
+          title: Política de Sincronización
+          type: string
+          enum:
+            - automatic
+            - manual
+          enumNames:
+            - Automática (Auto-sync)
+            - Manual
+          default: automatic
+          ui:help: "Automática sincroniza automáticamente los cambios, Manual requiere aprobación"
+
+    - title: Configuración Avanzada (Opcional)
+      properties:
+        enableRoute:
+          title: Habilitar Route de OpenShift
+          type: boolean
+          description: Crear una Route de OpenShift para acceso externo
+          default: true
+        
+        routeHost:
+          title: Host de la Route
+          type: string
+          description: Host personalizado para la Route (opcional)
+          default: ""
+          ui:help: "Si está vacío, se generará automáticamente"
+        
+        storageSize:
+          title: Tamaño de Almacenamiento
+          type: string
+          description: Tamaño del PVC si el chart requiere persistencia
+          default: "10Gi"
+          ui:help: "Ejemplo: 10Gi, 20Gi, 100Gi"
+
+  steps:
+    - id: fetch
+      name: Fetch Base
+      action: fetch:template
+      input:
+        url: ./content
+        values:
+          applicationName: ${{ parameters.applicationName }}
+          helmChartName: ${{ parameters.helmChartName }}
+          chartVersion: ${{ parameters.chartVersion }}
+          namespace: ${{ parameters.namespace }}
+          gitRepoUrl: ${{ parameters.gitRepoUrl }}
+          gitProvider: ${{ parameters.gitProvider }}
+          gitopsNamespace: ${{ parameters.gitopsNamespace }}
+          syncPolicy: ${{ parameters.syncPolicy }}
+          enableRoute: ${{ parameters.enableRoute }}
+          routeHost: ${{ parameters.routeHost }}
+          storageSize: ${{ parameters.storageSize }}
+
+    - id: publish-helm
+      name: Publish Helm Repository
+      action: publish:github
+      input:
+        allowedHosts:
+          - github.com
+          - gitlab.com
+        description: Helm chart repository for ${{ parameters.applicationName }}
+        repoUrl: ${{ parameters.gitRepoUrl }}/${{ parameters.applicationName }}-helm
+        defaultBranch: main
+        gitCommitMessage: "Initial commit: Helm chart for ${{ parameters.applicationName }}"
+        gitAuthorName: "Developer Hub"
+        gitAuthorEmail: "developer-hub@example.com"
+
+    - id: publish-gitops
+      name: Publish GitOps Repository
+      action: publish:github
+      input:
+        allowedHosts:
+          - github.com
+          - gitlab.com
+        description: GitOps repository for ${{ parameters.applicationName }} using ArgoCD
+        repoUrl: ${{ parameters.gitRepoUrl }}/${{ parameters.applicationName }}-gitops
+        defaultBranch: main
+        gitCommitMessage: "Initial commit: GitOps configuration for ${{ parameters.applicationName }}"
+        gitAuthorName: "Developer Hub"
+        gitAuthorEmail: "developer-hub@example.com"
+
+    - id: register-location
+      name: Register GitOps Location
+      action: argocd:register-location
+      input:
+        repoUrl: ${{ parameters.gitRepoUrl }}/${{ parameters.applicationName }}-gitops
+        appName: ${{ parameters.applicationName }}
+        namespace: ${{ parameters.gitopsNamespace }}
+
+  output:
+    links:
+      - title: Helm Repository
+        url: ${{ steps.publish-helm.output.remoteUrl }}
+        icon: code
+      - title: GitOps Repository
+        url: ${{ steps.publish-gitops.output.remoteUrl }}
+        icon: storage
+      - title: ArgoCD Application
+        url: ${{ steps.register-location.output.appUrl }}
+        icon: kubernetes
+

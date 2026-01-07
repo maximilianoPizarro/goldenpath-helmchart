@@ -1,0 +1,43 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: {{ values.applicationName }}
+  namespace: {{ values.gitopsNamespace }}
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: default
+  
+  source:
+    repoURL: {{ values.gitRepoUrl }}/{{ values.applicationName }}-helm
+    targetRevision: main
+    path: .
+    helm:
+      valueFiles:
+        - values.yaml
+      releaseName: {{ values.applicationName }}
+  
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: {{ values.namespace }}
+  
+  syncPolicy:
+{% if values.syncPolicy == "automatic" %}
+    automated:
+      prune: true
+      selfHeal: true
+      allowEmpty: false
+{% endif %}
+    syncOptions:
+      - CreateNamespace=true
+      - PrunePropagationPolicy=foreground
+      - PruneLast=true
+    retry:
+      limit: 5
+      backoff:
+        duration: 5s
+        factor: 2
+        maxDuration: 3m
+  
+  revisionHistoryLimit: 10
+

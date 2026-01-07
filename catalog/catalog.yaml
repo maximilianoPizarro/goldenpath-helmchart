@@ -1,0 +1,42 @@
+# Catálogo de Helm Charts disponible en OpenShift
+# Este archivo simbólico representa la topología del catálogo de OpenShift
+# y permite ver qué charts están disponibles
+
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: openshift-helm-catalog
+  namespace: openshift-operator-lifecycle-manager
+data:
+  # Catálogo de charts disponibles
+  charts: |
+    - name: n8n
+      description: n8n - Workflow Automation Tool
+      repository: https://charts.bitnami.com/bitnami
+      version: latest
+      category: automation
+      keywords:
+        - workflow
+        - automation
+        - n8n
+      values:
+        image:
+          tag: "latest"
+        service:
+          type: ClusterIP
+        persistence:
+          enabled: true
+          size: 10Gi
+    
+    - name: postgresql
+      description: PostgreSQL Database
+      repository: https://charts.bitnami.com/bitnami
+      version: latest
+      category: database
+    
+    - name: redis
+      description: Redis Cache
+      repository: https://charts.bitnami.com/bitnami
+      version: latest
+      category: cache
+

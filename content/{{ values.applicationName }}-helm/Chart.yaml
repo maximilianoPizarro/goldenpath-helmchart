@@ -1,0 +1,18 @@
+apiVersion: v2
+name: {{ values.applicationName }}
+description: Helm chart for {{ values.applicationName }} from OpenShift catalog
+type: application
+version: 0.1.0
+appVersion: "1.0.0"
+keywords:
+  - openshift
+  - helm
+  - {{ values.helmChartName }}
+maintainers:
+  - name: Developer Hub
+dependencies:
+  - name: {{ values.helmChartName }}
+    version: {{ values.chartVersion or "latest" }}
+    repository: "https://charts.bitnami.com/bitnami"
+    condition: {{ values.helmChartName }}.enabled
+

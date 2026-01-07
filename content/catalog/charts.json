@@ -1,0 +1,239 @@
+{
+  "charts": [
+    {
+      "name": "n8n",
+      "displayName": "n8n - Workflow Automation",
+      "description": "n8n is a free and open-source workflow automation tool",
+      "repository": "https://charts.bitnami.com/bitnami",
+      "category": "automation",
+      "defaultValues": {
+        "image": {
+          "tag": "latest"
+        },
+        "service": {
+          "type": "ClusterIP"
+        },
+        "persistence": {
+          "enabled": true,
+          "size": "10Gi"
+        }
+      }
+    },
+    {
+      "name": "postgresql",
+      "displayName": "PostgreSQL - Database",
+      "description": "PostgreSQL is an open source object-relational database",
+      "repository": "https://charts.bitnami.com/bitnami",
+      "category": "database",
+      "defaultValues": {
+        "auth": {
+          "postgresPassword": "changeme"
+        },
+        "persistence": {
+          "enabled": true,
+          "size": "10Gi"
+        }
+      }
+    },
+    {
+      "name": "redis",
+      "displayName": "Redis - Cache",
+      "description": "Redis is an open source key-value store",
+      "repository": "https://charts.bitnami.com/bitnami",
+      "category": "cache",
+      "defaultValues": {
+        "architecture": "standalone",
+        "persistence": {
+          "enabled": true,
+          "size": "8Gi"
+        }
+      }
+    },
+    {
+      "name": "mongodb",
+      "displayName": "MongoDB - NoSQL Database",
+      "description": "MongoDB is a cross-platform document-oriented database",
+      "repository": "https://charts.bitnami.com/bitnami",
+      "category": "database",
+      "defaultValues": {
+        "auth": {
+          "rootPassword": "changeme"
+        },
+        "persistence": {
+          "enabled": true,
+          "size": "10Gi"
+        }
+      }
+    },
+    {
+      "name": "mysql",
+      "displayName": "MySQL - Database",
+      "description": "MySQL is an open source relational database",
+      "repository": "https://charts.bitnami.com/bitnami",
+      "category": "database",
+      "defaultValues": {
+        "auth": {
+          "rootPassword": "changeme"
+        },
+        "persistence": {
+          "enabled": true,
+          "size": "10Gi"
+        }
+      }
+    },
+    {
+      "name": "mariadb",
+      "displayName": "MariaDB - Database",
+      "description": "MariaDB is an open source relational database",
+      "repository": "https://charts.bitnami.com/bitnami",
+      "category": "database",
+      "defaultValues": {
+        "auth": {
+          "rootPassword": "changeme"
+        },
+        "persistence": {
+          "enabled": true,
+          "size": "10Gi"
+        }
+      }
+    },
+    {
+      "name": "elasticsearch",
+      "displayName": "Elasticsearch - Search Engine",
+      "description": "Elasticsearch is a distributed search and analytics engine",
+      "repository": "https://charts.bitnami.com/bitnami",
+      "category": "search",
+      "defaultValues": {
+        "persistence": {
+          "enabled": true,
+          "size": "20Gi"
+        }
+      }
+    },
+    {
+      "name": "grafana",
+      "displayName": "Grafana - Monitoring",
+      "description": "Grafana is an open source analytics and monitoring solution",
+      "repository": "https://charts.bitnami.com/bitnami",
+      "category": "monitoring",
+      "defaultValues": {
+        "admin": {
+          "password": "changeme"
+        },
+        "persistence": {
+          "enabled": true,
+          "size": "10Gi"
+        }
+      }
+    },
+    {
+      "name": "prometheus",
+      "displayName": "Prometheus - Monitoring",
+      "description": "Prometheus is an open-source monitoring and alerting toolkit",
+      "repository": "https://charts.bitnami.com/bitnami",
+      "category": "monitoring",
+      "defaultValues": {
+        "persistence": {
+          "enabled": true,
+          "size": "10Gi"
+        }
+      }
+    },
+    {
+      "name": "jenkins",
+      "displayName": "Jenkins - CI/CD",
+      "description": "Jenkins is an open source automation server",
+      "repository": "https://charts.bitnami.com/bitnami",
+      "category": "cicd",
+      "defaultValues": {
+        "admin": {
+          "password": "changeme"
+        },
+        "persistence": {
+          "enabled": true,
+          "size": "20Gi"
+        }
+      }
+    },
+    {
+      "name": "gitlab",
+      "displayName": "GitLab - Git Repository",
+      "description": "GitLab is a complete DevOps platform",
+      "repository": "https://charts.bitnami.com/bitnami",
+      "category": "cicd",
+      "defaultValues": {
+        "global": {
+          "hosts": {
+            "domain": "example.com"
+          }
+        },
+        "persistence": {
+          "enabled": true,
+          "size": "50Gi"
+        }
+      }
+    },
+    {
+      "name": "sonarqube",
+      "displayName": "SonarQube - Code Quality",
+      "description": "SonarQube is an open-source platform for code quality",
+      "repository": "https://charts.bitnami.com/bitnami",
+      "category": "quality",
+      "defaultValues": {
+        "admin": {
+          "password": "changeme"
+        },
+        "persistence": {
+          "enabled": true,
+          "size": "20Gi"
+        }
+      }
+    },
+    {
+      "name": "nexus",
+      "displayName": "Nexus - Artifact Repository",
+      "description": "Nexus Repository Manager for artifact storage",
+      "repository": "https://charts.bitnami.com/bitnami",
+      "category": "storage",
+      "defaultValues": {
+        "admin": {
+          "password": "changeme"
+        },
+        "persistence": {
+          "enabled": true,
+          "size": "20Gi"
+        }
+      }
+    },
+    {
+      "name": "vault",
+      "displayName": "Vault - Secrets Management",
+      "description": "HashiCorp Vault for secrets management",
+      "repository": "https://charts.bitnami.com/bitnami",
+      "category": "security",
+      "defaultValues": {
+        "auth": {
+          "token": "changeme"
+        },
+        "persistence": {
+          "enabled": true,
+          "size": "10Gi"
+        }
+      }
+    },
+    {
+      "name": "consul",
+      "displayName": "Consul - Service Discovery",
+      "description": "HashiCorp Consul for service discovery and configuration",
+      "repository": "https://charts.bitnami.com/bitnami",
+      "category": "networking",
+      "defaultValues": {
+        "persistence": {
+          "enabled": true,
+          "size": "10Gi"
+        }
+      }
+    }
+  ]
+}
+

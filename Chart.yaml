@@ -1,0 +1,13 @@
+apiVersion: v2
+name: goldenpath-helmchart
+description: Template para desplegar Helm charts desde el catálogo de OpenShift
+type: application
+version: 0.1.0
+appVersion: "1.0.0"
+keywords:
+  - openshift
+  - helm
+  - catalog
+maintainers:
+  - name: Golden Path Team
+

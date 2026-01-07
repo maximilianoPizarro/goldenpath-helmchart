@@ -1,0 +1,61 @@
+# Valores de ejemplo para desplegar n8N desde el catálogo de OpenShift
+# Estos valores se pueden usar directamente o como referencia
+
+# Configuración de la imagen
+image:
+  registry: docker.io
+  repository: n8nio/n8n
+  tag: "latest"
+  pullPolicy: IfNotPresent
+
+# Configuración del servicio
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 5678
+
+# Configuración de persistencia
+persistence:
+  enabled: true
+  storageClass: ""
+  accessMode: ReadWriteOnce
+  size: 10Gi
+
+# Configuración de recursos
+resources:
+  requests:
+    memory: "512Mi"
+    cpu: "250m"
+  limits:
+    memory: "1Gi"
+    cpu: "500m"
+
+# Configuración de variables de entorno
+env:
+  - name: N8N_BASIC_AUTH_ACTIVE
+    value: "true"
+  - name: N8N_BASIC_AUTH_USER
+    value: "admin"
+  - name: N8N_BASIC_AUTH_PASSWORD
+    value: "changeme"
+
+# Configuración de ingress (opcional para OpenShift Route)
+ingress:
+  enabled: false
+  # Para OpenShift, usar Route en su lugar
+
+# Configuración de seguridad
+securityContext:
+  runAsUser: 1000
+  fsGroup: 1000
+
+# Configuración de base de datos (opcional)
+database:
+  type: "sqlite"  # o "postgresql", "mysql", "mariadb"
+  # Si se usa postgresql, configurar:
+  # postgresql:
+  #   enabled: true
+  #   auth:
+  #     postgresPassword: "changeme"
+  #     database: "n8n"
+

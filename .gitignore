@@ -1,0 +1,24 @@
+# Helm
+*.tgz
+.helm/
+
+# Kubernetes
+*.kubeconfig
+
+# Temporal files
+*.tmp
+*.temp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log
+

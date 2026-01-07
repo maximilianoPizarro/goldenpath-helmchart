@@ -1,0 +1,45 @@
+# Default values for Helm chart template from OpenShift catalog
+# This file can be overridden with catalog-specific values
+
+# Chart configuration from catalog
+catalog:
+  # Chart name in OpenShift catalog
+  chartName: ""
+  # Chart version (optional, uses latest if not specified)
+  version: ""
+  # Catalog repository
+  repository: "https://charts.openshift.io"
+
+# Namespace configuration
+namespace:
+  name: "default"
+  create: true
+
+# Application configuration
+application:
+  name: ""
+  # Application-specific values (will be passed directly to the chart)
+  values: {}
+
+# OpenShift Route configuration (optional)
+route:
+  enabled: false
+  host: ""
+  tls:
+    termination: "edge"  # edge, passthrough, reencrypt
+    insecureEdgeTerminationPolicy: "Redirect"
+
+# Example configuration for n8N
+# To use n8N, uncomment and adjust:
+# catalog:
+#   chartName: "n8n"
+# application:
+#   name: "n8n"
+#   values:
+#     image:
+#       tag: "latest"
+#     service:
+#       type: ClusterIP
+#     persistence:
+#       enabled: true
+#       size: 10Gi
